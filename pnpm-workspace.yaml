@@ -89,6 +89,9 @@ overrides:
   # Avoid premature response-close DoS/memory leak in the Expo CLI's
   # compression middleware; fixed 1.8.2 is available within the same major.
   "compression@1.8.1": "1.8.2"
+  # Windows batch-file command injection (GHSA-ghv9-86vm-4v8m) in Expo CLI's
+  # spawn helper; fixed 7.1.x is available within the same major.
+  "cross-spawn@7.0.6": "7.1.2"
   esbuild: "0.27.3"
   "esbuild>@esbuild/aix-ppc64": "-"
   "esbuild>@esbuild/android-arm": "-"
