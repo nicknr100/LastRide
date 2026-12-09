@@ -95,7 +95,7 @@
 .m-open-train svg { width: 100%; height: 100%; display: block; }
 .m-open-logo {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -150%);
-  display: flex; align-items: center; gap: .6rem; color: var(--text); font-weight: 800; font-size: 1.6rem;
+  display: flex; align-items: center; gap: .6rem; white-space: nowrap; width: max-content; color: var(--text); font-weight: 800; font-size: 1.6rem;
   animation: m-logo .45s ease-out both, m-logo-out .3s ease-in 1.05s forwards;
 }
 .m-open-logo img { width: 40px; height: 40px; border-radius: 10px; }
