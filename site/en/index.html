@@ -15,6 +15,9 @@
 <link rel="alternate" hreflang="x-default" href="https://lastride.jp/">
 <link rel="stylesheet" href="/style.css?v=24">
 <link rel="stylesheet" href="/home.css?v=20">
+<link rel="stylesheet" href="/motion.css?v=1">
+<script>(function(){var d=document.documentElement;d.classList.add('m-js');if(matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('m-reduce');return;}try{if(!location.hash&&!sessionStorage.getItem('lr-opened')){sessionStorage.setItem('lr-opened','1');d.classList.add('m-opening');d.style.setProperty('--m-start','1.15s');}}catch(e){}})();</script>
+<style>.m-opening{background:#0c0c0c}.m-opening:not(.m-open-ready) body{visibility:hidden;animation:m-failsafe 0s 2s forwards}@keyframes m-failsafe{to{visibility:visible}}</style>
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/favicon.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -228,6 +231,7 @@
     </div>
   </div>
 </footer>
+<script src="/motion.js?v=1"></script>
 <script src="/store-listings.js?v=3"></script>
 <script src="/store-downloads.js?v=4"></script>
 <script>

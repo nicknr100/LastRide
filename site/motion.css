@@ -1,0 +1,107 @@
+/*
+ * Homepage motion (JA and EN): the hero's notifications arrive one by one,
+ * sections appear as you scroll, and once per visit a train pulls across and
+ * leaves the page behind it. Only applies with html.m-js (set in the page head)
+ * and without reduced motion (html.m-reduce); without JavaScript the page is
+ * unchanged.
+ */
+
+/* ---------- 1. Hero: copy rises, then tonight's notifications arrive one by one ---------- */
+.m-js:not(.m-reduce) .hero-kicker,
+.m-js:not(.m-reduce) .hero-title .line,
+.m-js:not(.m-reduce) .hero-lead,
+.m-js:not(.m-reduce) .hero-stores,
+.m-js:not(.m-reduce) .hero-facts { animation: m-rise .7s cubic-bezier(.2,.7,.2,1) both; }
+.m-js:not(.m-reduce) .hero-title .line:nth-child(1) { animation-delay: .05s; }
+.m-js:not(.m-reduce) .hero-title .line:nth-child(2) { animation-delay: .15s; }
+.m-js:not(.m-reduce) .hero-lead { animation-delay: .25s; }
+.m-js:not(.m-reduce) .hero-stores { animation-delay: .35s; }
+.m-js:not(.m-reduce) .hero-facts { animation-delay: .45s; }
+@keyframes m-rise { from { opacity: 0; transform: translateY(18px); } }
+
+/* Each notification slides in from the rail; the amber "now" line draws down to 出る時間です. */
+.m-js:not(.m-reduce) .tl li { animation: m-note .55s cubic-bezier(.2,.8,.2,1) both; }
+.m-js:not(.m-reduce) .tl li:nth-child(1) { animation-delay: calc(var(--m-start, 0s) + .3s); }
+.m-js:not(.m-reduce) .tl li:nth-child(2) { animation-delay: calc(var(--m-start, 0s) + .8s); }
+.m-js:not(.m-reduce) .tl li:nth-child(3) { animation-delay: calc(var(--m-start, 0s) + 1.5s); }
+.m-js:not(.m-reduce) .tl li:nth-child(4) { animation-delay: calc(var(--m-start, 0s) + 1.85s); }
+@keyframes m-note { from { opacity: 0; transform: translateX(-14px); } }
+
+.m-js .tl::after {
+  content: ""; position: absolute; width: 2px; border-radius: 2px; background: var(--amber);
+  left: calc(var(--t) + var(--g) / 2 - 1px); top: 1.5rem; height: var(--m-now, 30%);
+  transform-origin: top; box-shadow: 0 0 10px rgba(240,162,58,.6);
+}
+.m-js:not(.m-reduce) .tl::after { animation: m-draw .6s ease-in-out calc(var(--m-start, 0s) + .6s) both; }
+@keyframes m-draw { from { transform: scaleY(0); } }
+
+/* 出る時間です rings: the dot pings and the card gives a small alarm shake. */
+.m-js:not(.m-reduce) .tl li.now::before {
+  content: ""; position: absolute; z-index: 1; pointer-events: none;
+  left: calc(var(--t) + var(--g) / 2 - var(--d) / 2); top: 50%;
+  width: var(--d); height: var(--d); margin-top: calc(var(--d) / -2); border-radius: 50%;
+  border: 2px solid var(--amber); opacity: 0;
+  animation: m-ping 1.6s ease-out calc(var(--m-start, 0s) + 1.25s) 3;
+}
+@keyframes m-ping { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(3.2); } }
+.m-js:not(.m-reduce) .tl li.now .note { animation: m-buzz .5s ease-in-out calc(var(--m-start, 0s) + 1.25s) 2; }
+@keyframes m-buzz {
+  0%,100% { transform: none; } 20% { transform: translateX(-3px) rotate(-.6deg); }
+  40% { transform: translateX(3px) rotate(.6deg); } 60% { transform: translateX(-2px); } 80% { transform: translateX(2px); }
+}
+
+/* ---------- 2. Sections appear as you scroll ---------- */
+.m-js:not(.m-reduce) [data-reveal] {
+  opacity: 0; transform: translateY(32px);
+  transition: opacity .9s ease, transform 1s cubic-bezier(.2,.7,.2,1);
+  transition-delay: calc(var(--i, 0) * .12s);
+}
+.m-js:not(.m-reduce) [data-reveal].is-in { opacity: 1; transform: none; }
+/* App screenshots tilt up into place like a phone being lifted. */
+.m-js:not(.m-reduce) .show-phone[data-reveal]:not(.is-in) { transform: translateY(80px) rotate(-4deg) scale(.96); transition-duration: .9s, 1.4s; }
+.m-js:not(.m-reduce) .show.rev .show-phone[data-reveal]:not(.is-in) { transform: translateY(80px) rotate(4deg) scale(.96); }
+.m-js:not(.m-reduce) .show-phone[data-reveal] { transition-duration: .9s, 1.4s; }
+/* Checkmarks pop once their text is in. */
+.m-js:not(.m-reduce) [data-reveal] .checks li { opacity: 0; transform: translateX(-8px); transition: opacity .4s ease, transform .5s cubic-bezier(.3,1.4,.5,1); }
+.m-js:not(.m-reduce) [data-reveal].is-in .checks li { opacity: 1; transform: none; }
+.m-js:not(.m-reduce) [data-reveal].is-in .checks li:nth-child(1) { transition-delay: .45s; }
+.m-js:not(.m-reduce) [data-reveal].is-in .checks li:nth-child(2) { transition-delay: .6s; }
+.m-js:not(.m-reduce) [data-reveal].is-in .checks li:nth-child(3) { transition-delay: .75s; }
+/* The Premium plan gets an amber sweep across its edge. */
+.m-js:not(.m-reduce) .plan.pro[data-reveal] { position: relative; overflow: hidden; }
+.m-js:not(.m-reduce) .plan.pro[data-reveal]::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, rgba(240,162,58,.22) 50%, transparent 70%);
+  transform: translateX(-100%);
+}
+.m-js:not(.m-reduce) .plan.pro[data-reveal].is-in::after { transition: transform 1.4s ease .5s; transform: translateX(100%); }
+
+/* ---------- 3. Opening (first visit per session): a train pulls through and the page appears behind it ---------- */
+/* One sliding strip: the train at its left end, the dark cover attached to the
+   train and stretching off to the right. As it slides, the page is left behind
+   the train. */
+.m-open { position: fixed; inset: 0; z-index: 100; pointer-events: none; overflow: hidden; }
+.m-open-slide {
+  position: absolute; top: 0; bottom: 0; left: 0; width: calc(100vw + 260px);
+  transform: translateX(-260px);
+  animation: m-run 1.5s cubic-bezier(.45,0,.4,1) .7s forwards;
+}
+.m-open-cover { position: absolute; top: 0; bottom: 0; left: 150px; right: 0; background: #0c0c0c; }
+.m-open-track { position: absolute; left: 150px; right: 0; top: 50%; margin-top: 48px; height: 2px; background: repeating-linear-gradient(90deg, #3a3833 0 10px, transparent 10px 18px); }
+.m-open-train {
+  position: absolute; top: 50%; left: 20px; width: 220px; height: 76px; margin-top: -26px;
+  filter: drop-shadow(0 0 18px rgba(240,162,58,.55));
+}
+.m-open-train svg { width: 100%; height: 100%; display: block; }
+.m-open-logo {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -150%);
+  display: flex; align-items: center; gap: .6rem; color: var(--text); font-weight: 800; font-size: 1.6rem;
+  animation: m-logo .45s ease-out both, m-logo-out .3s ease-in 1.05s forwards;
+}
+.m-open-logo img { width: 40px; height: 40px; border-radius: 10px; }
+.m-open-logo b { color: var(--amber); font-size: .8rem; letter-spacing: .14em; }
+@keyframes m-logo { from { opacity: 0; transform: translate(-50%, -120%); } }
+@keyframes m-logo-out { to { opacity: 0; } }
+@keyframes m-run { to { transform: translateX(100vw); } }
+.m-open.done { display: none; }
+.m-reduce .m-open { display: none; }
