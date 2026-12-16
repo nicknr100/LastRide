@@ -58,6 +58,15 @@ from committed migrations.
 Any proposal that changes one of these invariants must explicitly update
 `PRIVACY.md`, tests, and the pull-request privacy section.
 
+## Branches
+
+`main` is protected by a ruleset: changes reach it through a pull request, and
+force pushes and branch deletion are blocked. Work on a branch in this
+repository (Codex cloud included; its GitHub app is installed here) and open a
+pull request into `main`. Do not push to `yjr28/LastRide`: the existing mirror
+workflow (`.github/workflows/mirror.yml`) overwrites it from this repository on
+every push.
+
 ## Pull requests
 
 Keep commits reviewable and include regression tests for fixes. Describe schema
