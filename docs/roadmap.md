@@ -16,10 +16,7 @@ What's planned after the 1.0 release (2026-11-07). Ideas stay in **Later** until
 
 ## Small fixes
 
-- Premium card copy: 出発時刻 → 出る時刻 (出る is for the person, 発/出発 for trains).
-- App Store description wording.
-- Website contact form: deploy `infra/contact-worker` (Turnstile key, `CONTACT_TO`).
-- Expo patch updates (`npx expo install --fix`) once releases are a day old.
+Tracked as a checklist in [TODO.md](../TODO.md).
 
 ## Later (v1.1 and after)
 
