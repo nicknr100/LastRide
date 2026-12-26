@@ -21,6 +21,9 @@ Tracked as a checklist in [TODO.md](../TODO.md).
 ## Later (v1.1 and after)
 
 - **Several home stations per place.** A place can hold 2–3 nearby stations (e.g. two lines within walking distance). Each night the app plans to each, including the walk home, and uses the one that lets you leave latest, saying which it chose. Today each destination has one `homeStation` (`lib/settings.ts`, `app/home-station.tsx`, `planNight` in `lib/tracking.ts`). Cap the count (each station adds lookups and background re-plans). Possible Premium feature.
+  - Already there: with a home address, `destinationOptions` (`lib/planner.ts`) compares the saved station and the next one nearest the address (`DESTINATION_CANDIDATES = 2`), and `evaluateCandidates` keeps the latest leave time; ride.tsx shows 「〇〇へ」 when it isn't the saved station.
+  - Gaps: needs an address, the second station is chosen automatically (may be the same line), and at most 2.
+  - Plan: optional `extraStations` (max 2) on `SavedDestination`; `destinationOptions` returns home + extras (+ the address pick, de-duplicated); without an address the extras count as equally close. Settings 「この駅も使える」 suggests stations near the home station on other lines. Ride screen adds why (「〇〇駅の方が12分遅く出られます」). 今夜だけ stays one station.
 - **帰宅連絡.** Send a partner or parent your leave and arrival times automatically (times only, built like a 2-person group).
 - **Station entrances.** Walk to the nearest entrance using OpenStreetMap entrances (`railway=subway_entrance` / `train_station_entrance`), optionally showing 「A2出口まで徒歩4分」. Credit OpenStreetMap in データとライセンス.
 - **自動スタート.** Night tracking on a schedule (e.g. Fridays 20:00) or by location.
